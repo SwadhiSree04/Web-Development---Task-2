@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Task 2</title>
+
+<style>
+
+/* ===== GENERAL ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", Times, serif;
+    color: black;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    display: flex;
+    justify-content: space-around;
+    background-color: navy;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== HOME SECTION ===== */
+#home {
+    height: 100vh;
+    background-image: url("background.jpg"); /* your image */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#home h1 {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-size: 36px;
+}
+
+/* ===== CONTACT & TASKS SECTIONS ===== */
+section {
+    padding: 40px;
+    background-color: tan;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+
+/* ===== FORM ===== */
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: navy;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== DISPLAY INFO ===== */
+.info {
+    background-color: white;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+/* ===== TODO LIST ===== */
+.todo {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+li {
+    cursor: pointer;
+}
+
+</style>
+
+<script>
+
+/* ===== CONTACT FORM HANDLING ===== */
+function submitContact() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if (name === "" || email === "") {
+        alert("All fields are required");
+        return false;
+    }
+
+    document.getElementById("showName").textContent = name;
+    document.getElementById("showEmail").textContent = email;
+
+    return false;
+}
+
+/* ===== TODO LIST ===== */
+function addTask() {
+    let taskInput = document.getElementById("task");
+    let task=taskInput.value;
+    if (task === "") {
+        alert("Enter a task");
+        return;
+    }
+
+    let li1 = document.createElement("li");
+    li1.textContent = task;
+    document.getElementById("contactTaskList").appendChild(li1);
+    li1.onclick = function () {
+        this.remove();
+    };
+
+    
+    let li2 = document.createElement("li");
+    li2.textContent = task;
+    document.getElementById("taskSectionList").appendChild(li2);
+    taskInput.value="";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#contact">Contact</a>
+    <a href="#tasks">Tasks</a>
+</nav>
+
+<!-- HOME -->
+<div id="home">
+    <h1>Welcome to My Internship Project</h1>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container">
+
+        <h2>Contact Form</h2>
+
+        <form onsubmit="return submitContact()">
+            <input type="text" id="name" placeholder="Enter Name">
+            <input type="email" id="email" placeholder="Enter Email">
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- DISPLAY CONTACT INFO -->
+        <div class="info">
+            <h3>Submitted Contact Details</h3>
+            <p>Name: <span id="showName"></span></p>
+            <p>Email: <span id="showEmail"></span></p>
+        </div>
+
+        <!-- TODO BELOW CONTACT -->
+        <div class="todo">
+            <h3>To-Do List</h3>
+            <input type="text" id="task" placeholder="Enter Task">
+            <button type="button" onclick="addTask()">Add Task</button>
+            <ul id="contactTaskList"></ul>
+            <small>Click a task to remove it</small>
+        </div>
+
+    </div>
+</section>
+
+<!-- TASKS -->
+<section id="tasks">
+    <div class="container">
+        <h2>Tasks Added</h2>
+        <p>The tasks added in the to-do list are displayed here.</p>
+        <ul id="taskSectionList"></ul>
+    </div>
+</section>
+
+</body>
+</html>
